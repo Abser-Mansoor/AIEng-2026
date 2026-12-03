@@ -232,7 +232,7 @@
   "trace": [
     {
       "step": 1,
-      "thought": "I need to find out if it's allowed to sit outside, what food options are available, and if there are any allergy concerns. I'll start by searching for information about sitting outside.",
+      "thought": "I need to find information about sitting outside, available food options, and allergy considerations for the café. I'll start by searching for information about sitting outside.",
       "actions": [
         {
           "tool": "search_sections",
@@ -322,7 +322,7 @@
   ],
   "question": "I'm planning to visit the café with my cat. Can I sit outside, what food options are available, and are there any allergy considerations I should know about?",
   "model": "qwen2.5:3b",
-  "seconds": 154.6,
+  "seconds": 320.8,
   "history": [
     {
       "role": "system",
@@ -372,7 +372,7 @@
     },
     {
       "role": "assistant",
-      "content": "Parts of the request: Can I sit outside at the café?; What food options are available at the café?; Are there any allergy considerations I should know about?. Searches made so far: can I sit outside, allergy considerations.\n\nTo find what food options are available, I need to search for that specific part of the request.",
+      "content": "Parts of the request: Can I sit outside at the café?; What food options are available at the café?; Are there any allergy considerations I should know about?. Searches made so far: can I sit outside, allergy considerations.\n\nNext search: food options available at the café.",
       "tool_calls": [
         {
           "function": {

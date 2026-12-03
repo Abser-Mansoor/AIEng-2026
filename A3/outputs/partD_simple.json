@@ -34,8 +34,8 @@
         {
           "tool": "search_sections",
           "arguments": {
-            "source": "hours_access.txt",
-            "query": "Sunday closing time"
+            "query": "Sunday closing time",
+            "source": "hours_access.txt"
           },
           "validated_arguments": {
             "query": "Sunday closing time"
@@ -56,7 +56,7 @@
   ],
   "question": "What time do you close on Sunday?",
   "model": "qwen2.5:3b",
-  "seconds": 27.8,
+  "seconds": 63.4,
   "history": [
     {
       "role": "system",

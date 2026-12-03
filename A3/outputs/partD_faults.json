@@ -384,7 +384,7 @@
   ],
   "question": "I'm planning to visit the café with my cat. Can I sit outside, what food options are available, and are there any allergy considerations I should know about?",
   "model": "qwen2.5:3b",
-  "seconds": 177.6,
+  "seconds": 255.8,
   "history": [
     {
       "role": "system",

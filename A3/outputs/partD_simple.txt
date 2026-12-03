@@ -7,7 +7,7 @@ Plan         : What time do you close on Sunday?
 
 === Iteration 1 ===
 Thought      : I know the user wants to know the closing time on Sunday. However, I don't have the document that contains this specific information. I need to search for the section that talks about hours of operation.
-Action       : search_sections({"source": "hours_access.txt", "query": "Sunday closing time"})
+Action       : search_sections({"query": "Sunday closing time", "source": "hours_access.txt"})
 Observation  : [ok] [1] source: hours_access.txt | section: WHEN WE ARE OPEN (distance: 0.15) The Wandering Kettle - Hours and Directions WHEN WE ARE OPEN Monday: 8:00 to 18:00 Tuesday: 8:00 to 18:00 Wednesday: closed Thursday: 8:00 to 20:00 Friday: 8:00 to 22:00 Saturday: 9:00 to 22:00 Sunday: 9:00 to 17:00 We are clo...
 
 === Iteration 2 ===
@@ -16,7 +16,7 @@ Check        : What time do you close on Sunday? -> 4 sentence(s)
 Decision     : FINAL ANSWER
 
 ==============================================================================
-Stopped by: final_answer after 2 iteration(s), 28s
+Stopped by: final_answer after 2 iteration(s), 63s
 Tool calls: 1 -> [('search_sections', 'ok')]
 ==============================================================================
 FINAL ANSWER
