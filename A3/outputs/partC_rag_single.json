@@ -1,0 +1,21 @@
+[
+  {
+    "question": "Can I bring my dog to the cafe?",
+    "mode": "grounded",
+    "decision_seconds": 24.3,
+    "answer_seconds": 39.1,
+    "tool": "search",
+    "arguments": {
+      "query": "can I bring a dog",
+      "top_k": 5
+    },
+    "sources": [
+      "[1] source: faq.txt (distance: 0.21)",
+      "[2] source: allergens.txt (distance: 0.23)",
+      "[3] source: menu_drinks.txt (distance: 0.24)",
+      "[4] source: menu_food.txt (distance: 0.25)",
+      "[5] source: hours_access.txt (distance: 0.25)"
+    ],
+    "answer": "Yes, dogs are welcome on the small terrace at the top of the stairs, but not inside the room itself. \n\nThis information is stated in [reference][1]."
+  }
+]

@@ -1,0 +1,5 @@
+.tools/
+code/.venv/
+code/chroma_db/
+__pycache__/
+assignment-03.pdf

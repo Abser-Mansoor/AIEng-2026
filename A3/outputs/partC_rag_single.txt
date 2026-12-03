@@ -1,0 +1,46 @@
+LLM: qwen3:1.7b   MCP tools: ['search', 'search_sections', 'list_documents', 'get_document']
+
+[1] user question (grounded): Can I bring my dog to the cafe?
+[2] LLM reasoning (excerpt): Okay, the user is asking if they can bring their dog to The Wandering Kettle cafe. Let me see which tool to use here. First, I need to check the available functions. The search function can look up information like whether dogs are allowed. The query would be "can I bring a dog" and I'll use the sea
+[2] LLM tool decision: search({"query": "can I bring a dog", "top_k": 5})  [24.3s]
+[3] MCP tools/call search -> is_error=False, 7356 chars
+[4] retrieved context: [1] source: faq.txt (distance: 0.21); [2] source: allergens.txt (distance: 0.23); [3] source: menu_drinks.txt (distance: 0.24); [4] source: menu_food.txt (distance: 0.25); [5] source: hours_access.txt (distance: 0.25)
+[5] answer [39.1s]:
+    Yes, dogs are welcome on the small terrace at the top of the stairs, but not inside the room itself. 
+    
+    This information is stated in [reference][1].
+
+========================================================================
+MCP wire trace of the first tool call (recorded by wire_tap.py)
+========================================================================
+--- client->server
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "method": "tools/call",
+  "params": {
+    "name": "search",
+    "arguments": {
+      "query": "can I bring a dog",
+      "top_k": 5
+    },
+    "_meta": {}
+  }
+}
+--- server->client
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "result": {
+    "content": [
+      {
+        "text": "[1] source: faq.txt (distance: 0.21)\n\nThe Wandering Kettle - Questions We Get Asked\n\nCAN I STAY AND WORK?\n\nYes, on most days. We ask for one order every ninety minutes, and we ask you\nto move to a sma... [7356 chars]",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "result": "[1] source: faq.txt (distance: 0.21)\n\nThe Wandering Kettle - Questions We Get Asked\n\nCAN I STAY AND WORK?\n\nYes, on most days. We ask for one order every ninety minutes, and we ask you\nto move to a sma... [7356 chars]"
+    }
+  }
+}

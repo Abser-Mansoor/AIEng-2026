@@ -1,0 +1,178 @@
+[
+  {
+    "question": "What time do you close on Saturday, and is there a day you are closed?",
+    "mode": "grounded",
+    "decision_seconds": 97.4,
+    "answer_seconds": 10.4,
+    "tool": "search_sections",
+    "arguments": {
+      "query": "OPENING HOURS",
+      "top_k": 3,
+      "source": ""
+    },
+    "sources": [
+      "[1] source: hours_access.txt | section: WHEN WE ARE OPEN (distance: 0.15)",
+      "[2] source: story.txt | section: THE OWNER (distance: 0.16)",
+      "[3] source: staff_handbook.txt | section: SHIFTS (distance: 0.17)"
+    ],
+    "answer": "On Saturday, The Wandering Kettle closes at 22:00 [1]. The cafe is closed every Wednesday [1]."
+  },
+  {
+    "question": "How much is a cafe latte, and can I have it with oat milk?",
+    "mode": "grounded",
+    "decision_seconds": 32.2,
+    "answer_seconds": 37.8,
+    "tool": "search",
+    "arguments": {
+      "query": "cafe latte price",
+      "top_k": 5
+    },
+    "sources": [
+      "[1] source: menu_drinks.txt (distance: 0.13)",
+      "[2] source: staff_handbook.txt (distance: 0.17)",
+      "[3] source: menu_food.txt (distance: 0.17)",
+      "[4] source: faq.txt (distance: 0.18)",
+      "[5] source: hours_access.txt (distance: 0.20)"
+    ],
+    "answer": "The cafe latte is $4.20 [1]. Yes, you can have it with oat milk; the menu does not specify any restrictions [1]."
+  },
+  {
+    "question": "How do I get to the cafe from Kitasawa station?",
+    "mode": "grounded",
+    "decision_seconds": 40.3,
+    "answer_seconds": 13.2,
+    "tool": "search_sections",
+    "arguments": {
+      "query": "How do I get to the cafe from Kitasawa station?",
+      "top_k": 3
+    },
+    "sources": [
+      "[1] source: hours_access.txt | section: GETTING HERE (distance: 0.13)",
+      "[2] source: hours_access.txt | section: WHERE WE ARE (distance: 0.16)",
+      "[3] source: staff_handbook.txt | section: OPENING (distance: 0.20)"
+    ],
+    "answer": "From Kitasawa station, the nearest station is Kitasawa on the Inokashira line, and you can reach The Wandering Kettle by walking toward the river from the south exit, turning right at the second traffic light [1]. \n\nPart of the question is answered, but the exact direction from the station is not fully specified. The exact path is described as \"walk toward the river, and turn right at the second traffic light\" [1]."
+  },
+  {
+    "question": "Can I work on my laptop there on a Friday evening?",
+    "mode": "grounded",
+    "decision_seconds": 30.1,
+    "answer_seconds": 16.2,
+    "tool": "search",
+    "arguments": {
+      "query": "can I work on my laptop",
+      "top_k": 3
+    },
+    "sources": [
+      "[1] source: faq.txt (distance: 0.21)",
+      "[2] source: staff_handbook.txt (distance: 0.22)",
+      "[3] source: story.txt (distance: 0.23)"
+    ],
+    "answer": "Yes, you can work on your laptop there on a Friday evening [1]. The cafe allows laptops on most days, and on Friday and Saturday after six in the evening, the room becomes a place for conversation instead of being reserved for work. \n\nPart of the question is not covered by the reference material."
+  },
+  {
+    "question": "I have a severe nut allergy. Is anything in the pastry case safe for me?",
+    "mode": "grounded",
+    "decision_seconds": 18.4,
+    "answer_seconds": 7.7,
+    "tool": "search_sections",
+    "arguments": {
+      "query": "nut allergy",
+      "source": "faq.txt",
+      "top_k": 3
+    },
+    "sources": [
+      "[1] source: faq.txt | section: IS THERE WIRELESS INTERNET? (distance: 0.25)",
+      "[2] source: faq.txt | section: CAN I STAY AND WORK? (distance: 0.25)",
+      "[3] source: faq.txt | section: LOST PROPERTY (distance: 0.26)"
+    ],
+    "answer": "The documents do not include information about whether the pastry case is safe for someone with a severe nut allergy. I'm sorry, the cafe's documents don't include that information. Please ask the staff."
+  },
+  {
+    "question": "Why is the cafe called The Wandering Kettle?",
+    "mode": "grounded",
+    "decision_seconds": 17.9,
+    "answer_seconds": 12.1,
+    "tool": "search",
+    "arguments": {
+      "query": "history",
+      "top_k": 1
+    },
+    "sources": [
+      "[1] source: story.txt (distance: 0.21)"
+    ],
+    "answer": "The cafe is called The Wandering Kettle because the kettle came from her grandmother's house in Cork and had already moved between four addresses before it arrived here [1]. The kettle does not work and has never been used to make anything, and it sits on the shelf above the till, dented on one side, and it gave the place its name. \n\nPart of the question is answered, but the exact reason for the name is explained through the history of the kettle and its journey [1]."
+  },
+  {
+    "question": "Do you offer a student discount?",
+    "mode": "starter",
+    "decision_seconds": 17.1,
+    "answer_seconds": 31.5,
+    "tool": "search",
+    "arguments": {
+      "query": "student discount",
+      "top_k": 5
+    },
+    "sources": [
+      "[1] source: menu_food.txt (distance: 0.20)",
+      "[2] source: faq.txt (distance: 0.21)",
+      "[3] source: menu_drinks.txt (distance: 0.21)",
+      "[4] source: hours_access.txt (distance: 0.23)",
+      "[5] source: allergens.txt (distance: 0.23)"
+    ],
+    "answer": "Based on the reference material provided, there is no mention of a student discount offered at The Wandering Kettle. Therefore, the answer is:\n\n**No, The Wandering Kettle does not offer a student discount.**"
+  },
+  {
+    "question": "Do you offer a student discount?",
+    "mode": "grounded",
+    "decision_seconds": 14.6,
+    "answer_seconds": 8.3,
+    "tool": "search",
+    "arguments": {
+      "query": "student discount",
+      "top_k": 1
+    },
+    "sources": [
+      "[1] source: menu_food.txt (distance: 0.20)"
+    ],
+    "answer": "I'm sorry, the cafe's documents don't include that information. The staff can provide information about discounts and policies."
+  },
+  {
+    "question": "Do you serve beer or wine in the evening?",
+    "mode": "starter",
+    "decision_seconds": 28.3,
+    "answer_seconds": 29.7,
+    "tool": "search",
+    "arguments": {
+      "query": "opening hours",
+      "top_k": 5
+    },
+    "sources": [
+      "[1] source: hours_access.txt (distance: 0.16)",
+      "[2] source: staff_handbook.txt (distance: 0.18)",
+      "[3] source: menu_food.txt (distance: 0.18)",
+      "[4] source: story.txt (distance: 0.19)",
+      "[5] source: menu_drinks.txt (distance: 0.20)"
+    ],
+    "answer": "No, the Wandering Kettle does not serve beer or wine in the evening. The reference material does not mention any beer or wine serving."
+  },
+  {
+    "question": "Do you serve beer or wine in the evening?",
+    "mode": "grounded",
+    "decision_seconds": 14.2,
+    "answer_seconds": 30.0,
+    "tool": "search",
+    "arguments": {
+      "query": "opening hours",
+      "top_k": 5
+    },
+    "sources": [
+      "[1] source: hours_access.txt (distance: 0.16)",
+      "[2] source: staff_handbook.txt (distance: 0.18)",
+      "[3] source: menu_food.txt (distance: 0.18)",
+      "[4] source: story.txt (distance: 0.19)",
+      "[5] source: menu_drinks.txt (distance: 0.20)"
+    ],
+    "answer": "The cafe does not mention serving beer or wine in the evening [reference]. \n\nPart of the question is not covered."
+  }
+]

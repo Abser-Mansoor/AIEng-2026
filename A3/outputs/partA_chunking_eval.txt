@@ -1,0 +1,45 @@
+question                                                 baseline (whole files)           sections                        
+What time do you close on Friday?                        hours_access, staff_handbook, m  hours_access/WHEN WE AR, faq/CAN I STAY
+Are you open on Wednesdays?                              menu_drinks, hours_access, menu  hours_access/WHEN WE AR, faq/CAN I STAY
+Do you have oat milk?                                    allergens, menu_drinks, menu_fo  allergens/WITHOUT MI, menu_drinks/TEA AND OT
+Can I bring my dog?                                      faq, allergens, menu_drinks      faq/ANIMALS, faq/CHILDREN
+What is the wifi password?                               faq, allergens, menu_food        faq/IS THERE W, staff_handbook/WHAT TO WE
+Where can I park my car?                                 hours_access, faq, menu_food     hours_access/PARKING AN, faq/PAYMENT
+How much is a flat white?                                menu_drinks, faq, menu_food      menu_drinks/ESPRESSO B, staff_handbook/OPENING
+Which drinks have no caffeine?                           menu_drinks, staff_handbook, al  menu_drinks/TEA AND OT, allergens/WITHOUT MI
+What vegan food can I order?                             menu_food, allergens, menu_drin  allergens/WITHOUT AN, allergens/WITHOUT MI
+Is the almond croissant safe for a nut allergy?          allergens, menu_food, faq        allergens/NUTS, menu_food/PASTRY CAS
+Are pastries cheaper late in the day?                    menu_food, menu_drinks, allerge  menu_food/PASTRY CAS, menu_food/ALL DAY PL
+Can I book a table for six people?                       faq, menu_food, menu_drinks      faq/CHILDREN, faq/CAN I STAY
+Do you accept credit cards?                              faq, menu_food, hours_access     faq/PAYMENT, faq/DO YOU TAK
+Who owns the cafe?                                       story, menu_drinks, faq          story/THE OWNER, menu_drinks/BREWED COF
+What should staff do before opening?                     staff_handbook, menu_drinks, ho  staff_handbook/CLOSING, story/THE OWNER
+Can I bring my dog, and is there vegan food?             allergens, menu_food, faq        allergens/WITHOUT MI, allergens/WITHOUT AN
+Is there wifi and what time do you close on Saturday?    faq, hours_access, menu_food     faq/CAN I STAY, faq/IS THERE W
+Do you have gluten free bread and where are you located  allergens, menu_food, menu_drin  allergens/WITHOUT WH, story/THE NAME
+
+==============================================================================
+Results over 18 labelled questions, top_k=3
+==============================================================================
+metric                             baseline: whole files    improved: sections
+answering file ranked 1st                          16/18                 18/18
+all answering files in top 3                       17/18                 17/18
+all answering text in context                      17/18                 15/18
+avg context characters                              4303                  1075
+avg precision of context                            7.8%                 27.2%
+
+Section index, effect of top_k:
+ top_k    all answering sections retrieved   avg chars
+     1                            13/18            368
+     2                            13/18            724
+     3                            15/18           1073
+     5                            16/18           1692
+     8                            17/18           2630
+
+Metadata filter demo: "Which items contain milk?"
+   where=None: ['allergens.txt/WITHOUT MILK', 'menu_drinks.txt/TEA AND OTHER THINGS', 'allergens.txt/WITHOUT WHEAT']
+   where={'topic': 'allergy'}: ['allergens.txt/WITHOUT MILK', 'allergens.txt/WITHOUT WHEAT', 'allergens.txt/WITHOUT ANIMAL PRODUCTS']
+
+Metadata filter demo: "Which dishes have eggs in them?"
+   where=None: ['allergens.txt/EGGS', 'menu_food.txt/ALL DAY PLATES', 'menu_food.txt/SANDWICHES']
+   where={'topic': 'allergy'}: ['allergens.txt/EGGS', 'allergens.txt/WITHOUT ANIMAL PRODUCTS', 'allergens.txt/A NOTE ON THE KITCHEN']

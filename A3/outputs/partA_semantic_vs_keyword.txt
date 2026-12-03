@@ -1,0 +1,35 @@
+
+Q: I want something warm to drink because it is freezing outside
+   content words      : ['drink', 'freezing', 'outside', 'warm']
+   answer lives in    : menu_drinks.txt / TEA AND OTHER THINGS
+   exact keyword match: 0 section(s)
+   keyword overlap #1 : allergens.txt / WITHOUT MILK  shared=['drink']  WRONG
+   semantic search #1 : menu_drinks.txt / TEA AND OTHER THINGS  distance=0.165  OK
+
+Q: Is there somewhere to plug in my laptop?
+   content words      : ['laptop', 'plug']
+   answer lives in    : faq.txt / POWER OUTLETS
+   exact keyword match: 0 section(s)
+   keyword overlap #1 : allergens.txt / PLEASE TELL US  shared=[]  WRONG
+   semantic search #1 : faq.txt / CAN I STAY AND WORK?  distance=0.179  WRONG
+
+Q: Can I pay with my phone?
+   content words      : ['pay', 'phone']
+   answer lives in    : faq.txt / PAYMENT
+   exact keyword match: 0 section(s)
+   keyword overlap #1 : allergens.txt / PLEASE TELL US  shared=[]  WRONG
+   semantic search #1 : faq.txt / PAYMENT  distance=0.167  OK
+
+Q: Are pets allowed?
+   content words      : ['allowed', 'pets']
+   answer lives in    : faq.txt / ANIMALS
+   exact keyword match: 0 section(s)
+   keyword overlap #1 : allergens.txt / PLEASE TELL US  shared=[]  WRONG
+   semantic search #1 : faq.txt / ANIMALS  distance=0.158  OK
+
+Q: Is anything suitable for someone with coeliac disease?
+   content words      : ['coeliac', 'disease', 'someone', 'suitable']
+   answer lives in    : allergens.txt / WITHOUT WHEAT
+   exact keyword match: 0 section(s)
+   keyword overlap #1 : allergens.txt / PLEASE TELL US  shared=[]  WRONG
+   semantic search #1 : allergens.txt / WITHOUT WHEAT  distance=0.175  OK

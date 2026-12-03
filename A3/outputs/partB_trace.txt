@@ -1,0 +1,281 @@
+MCP server : rag-search-server (protocol 2025-11-25)
+MCP client : mcp.ClientSession (official Python SDK), over stdio
+Tools      : 4
+  - search(query, top_k)  required=['query']
+  - search_sections(query, top_k, source)  required=['query']
+  - list_documents()  required=[]
+  - get_document(name)  required=['name']
+
+Client calls search_sections(query='Can I bring my dog?', top_k=1)
+  is_error=False
+  text:
+    [1] source: faq.txt | section: ANIMALS (distance: 0.17)
+    The Wandering Kettle - Questions We Get Asked
+    ANIMALS
+    Dogs are welcome on the small terrace at the top of the stairs, but not
+    inside the room itself. There is a water bowl by the terrace door. Assistance
+    animals are welcome anywhere.
+
+Client calls a tool that does not exist: order_coffee(size='large')
+  is_error=True  text='Unknown tool: order_coffee'
+
+========================================================================
+Wire trace (recorded by wire_tap.py; long strings shortened)
+========================================================================
+
+--- client->server  t=0.00s  id=1  initialize
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "initialize",
+  "params": {
+    "protocolVersion": "2025-11-25",
+    "capabilities": {},
+    "clientInfo": {
+      "name": "mcp",
+      "version": "0.1.0"
+    },
+    "_meta": {}
+  }
+}
+
+--- server->client  t=15.79s  id=1  result
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "capabilities": {
+      "experimental": {},
+      "prompts": {
+        "listChanged": false
+      },
+      "resources": {
+        "listChanged": false,
+        "subscribe": false
+      },
+      "tools": {
+        "listChanged": false
+      }
+    },
+    "protocolVersion": "2025-11-25",
+    "serverInfo": {
+      "name": "rag-search-server",
+      "version": ""
+    }
+  }
+}
+
+--- client->server  t=15.79s  id=-  notifications/initialized
+{
+  "jsonrpc": "2.0",
+  "method": "notifications/initialized"
+}
+
+--- client->server  t=15.79s  id=2  tools/list
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "method": "tools/list",
+  "params": {
+    "_meta": {}
+  }
+}
+
+--- server->client  t=15.80s  id=2  result
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "result": {
+    "tools": [
+      {
+        "description": "\n    Search the documents of a cafe called The Wandering Kettle.\n\n    Use this to answer questions about the menu, prices, opening hours,\n    location, wifi and... [500 chars]",
+        "inputSchema": {
+          "properties": {
+            "query": {
+              "title": "Query",
+              "type": "string"
+            },
+            "top_k": {
+              "default": 5,
+              "title": "Top K",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "type": "object",
+          "title": "searchArguments"
+        },
+        "name": "search",
+        "outputSchema": {
+          "properties": {
+            "result": {
+              "title": "Result",
+              "type": "string"
+            }
+          },
+          "required": [
+            "result"
+          ],
+          "type": "object",
+          "title": "searchOutput"
+        }
+      },
+      {
+        "description": "\n    Search The Wandering Kettle cafe documents and return short matching sections.\n\n    Prefer this over search: each result is one titled section (for example... [695 chars]",
+        "inputSchema": {
+          "properties": {
+            "query": {
+              "title": "Query",
+              "type": "string"
+            },
+            "top_k": {
+              "default": 3,
+              "title": "Top K",
+              "type": "integer"
+            },
+            "source": {
+              "default": "",
+              "title": "Source",
+              "type": "string"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "type": "object",
+          "title": "search_sectionsArguments"
+        },
+        "name": "search_sections",
+        "outputSchema": {
+          "properties": {
+            "result": {
+              "title": "Result",
+              "type": "string"
+            }
+          },
+          "required": [
+            "result"
+          ],
+          "type": "object",
+          "title": "search_sectionsOutput"
+        }
+      },
+      {
+        "description": "\n    List the names of the document files that can be searched.\n\n    Use this when the question is about what information is available,\n    not about the conten... [242 chars]",
+        "inputSchema": {
+          "properties": {},
+          "type": "object",
+          "title": "list_documentsArguments"
+        },
+        "name": "list_documents",
+        "outputSchema": {
+          "properties": {
+            "result": {
+              "title": "Result",
+              "type": "string"
+            }
+          },
+          "required": [
+            "result"
+          ],
+          "type": "object",
+          "title": "list_documentsOutput"
+        }
+      },
+      {
+        "description": "\n    Return one document file in full, by its exact file name.\n\n    Use this when the file name is already known, for example from\n    list_documents. To find s... [311 chars]",
+        "inputSchema": {
+          "properties": {
+            "name": {
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "type": "object",
+          "title": "get_documentArguments"
+        },
+        "name": "get_document",
+        "outputSchema": {
+          "properties": {
+            "result": {
+              "title": "Result",
+              "type": "string"
+            }
+          },
+          "required": [
+            "result"
+          ],
+          "type": "object",
+          "title": "get_documentOutput"
+        }
+      }
+    ]
+  }
+}
+
+--- client->server  t=15.80s  id=3  tools/call
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "method": "tools/call",
+  "params": {
+    "name": "search_sections",
+    "arguments": {
+      "query": "Can I bring my dog?",
+      "top_k": 1
+    },
+    "_meta": {}
+  }
+}
+
+--- server->client  t=15.99s  id=3  result
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "result": {
+    "content": [
+      {
+        "text": "[1] source: faq.txt | section: ANIMALS (distance: 0.17)\nThe Wandering Kettle - Questions We Get Asked\nANIMALS\nDogs are welcome on the small terrace at the top o... [290 chars]",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "result": "[1] source: faq.txt | section: ANIMALS (distance: 0.17)\nThe Wandering Kettle - Questions We Get Asked\nANIMALS\nDogs are welcome on the small terrace at the top o... [290 chars]"
+    }
+  }
+}
+
+--- client->server  t=15.99s  id=4  tools/call
+{
+  "jsonrpc": "2.0",
+  "id": 4,
+  "method": "tools/call",
+  "params": {
+    "name": "order_coffee",
+    "arguments": {
+      "size": "large"
+    },
+    "_meta": {}
+  }
+}
+
+--- server->client  t=15.99s  id=4  result
+{
+  "jsonrpc": "2.0",
+  "id": 4,
+  "result": {
+    "content": [
+      {
+        "text": "Unknown tool: order_coffee",
+        "type": "text"
+      }
+    ],
+    "isError": true
+  }
+}

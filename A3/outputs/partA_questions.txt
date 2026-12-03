@@ -1,0 +1,83 @@
+
+Q1: What time do you close on Friday?
+    expected source: hours_access.txt (opening hours table)
+    [1] hours_access.txt     distance=0.199  <-- answer is here
+    [2] staff_handbook.txt   distance=0.208
+    [3] menu_food.txt        distance=0.213
+    assessment: RELEVANT (correct file ranked 1st)
+    best section : hours_access.txt / WHEN WE ARE OPEN (distance=0.163)
+    text         : Monday: 8:00 to 18:00 Tuesday: 8:00 to 18:00 Wednesday: closed Thursday: 8:00 to 20:00 Friday: 8:00 to 22:00 Saturday: 9:00 to 22:00 Sunday: 9:00 to 17:00 We are closed every Wednesday because that is when the roasting h...
+
+Q2: Do you have oat milk?
+    expected source: allergens.txt (WITHOUT MILK section)
+    [1] allergens.txt        distance=0.194  <-- answer is here
+    [2] menu_drinks.txt      distance=0.214
+    [3] menu_food.txt        distance=0.215
+    assessment: RELEVANT (correct file ranked 1st)
+    best section : allergens.txt / WITHOUT MILK (distance=0.144)
+    text         : Oat milk and soy milk are both available at no extra charge, and every espresso drink can be made with either. The thick drinking chocolate is made with dairy and cannot be changed, because the recipe depends on it. The ...
+
+Q3: Can I bring my dog?
+    expected source: faq.txt (ANIMALS section)
+    [1] faq.txt              distance=0.217  <-- answer is here
+    [2] allergens.txt        distance=0.235
+    [3] menu_drinks.txt      distance=0.243
+    assessment: RELEVANT (correct file ranked 1st)
+    best section : faq.txt / ANIMALS (distance=0.171)
+    text         : Dogs are welcome on the small terrace at the top of the stairs, but not inside the room itself. There is a water bowl by the terrace door. Assistance animals are welcome anywhere.
+
+Q4: Is there wifi, and where can I charge my laptop?
+    expected source: faq.txt (wireless + power outlets)
+    [1] faq.txt              distance=0.192  <-- answer is here
+    [2] menu_food.txt        distance=0.211
+    [3] hours_access.txt     distance=0.213
+    assessment: RELEVANT (correct file ranked 1st)
+    best section : faq.txt / IS THERE WIRELESS INTERNET? (distance=0.152)
+    text         : Yes. The network is called kettle-guest and the password is printed on the back of the paper coaster under your cup. It changes every month.
+
+Q5: What vegan food can I order?
+    expected source: allergens.txt (WITHOUT ANIMAL PRODUCTS)
+    [1] menu_food.txt        distance=0.154
+    [2] allergens.txt        distance=0.162  <-- answer is here
+    [3] menu_drinks.txt      distance=0.183
+    assessment: PARTLY RELEVANT (correct file in top 3)
+    best section : allergens.txt / WITHOUT ANIMAL PRODUCTS (distance=0.156)
+    text         : Fully plant based at the moment: the roasted vegetable and hummus sandwich, the mushroom toast if we leave off the butter, the rice porridge, and the yuzu soda. Most days the soup is as well, but not always.
+
+Q6: How much is a flat white?
+    expected source: menu_drinks.txt (espresso bar prices)
+    [1] menu_drinks.txt      distance=0.218  <-- answer is here
+    [2] faq.txt              distance=0.226
+    [3] menu_food.txt        distance=0.230
+    assessment: RELEVANT (correct file ranked 1st)
+    best section : menu_drinks.txt / ESPRESSO BAR (distance=0.190)
+    text         : Espresso - $2.80 Americano - $3.20 Flat White - $4.00 Cafe Latte - $4.20 Mocha - $4.60 Every espresso drink is pulled from our house blend, "Harbour Fog". We roast it downstairs every Tuesday morning, so Wednesday is usu...
+
+Q7: Who started the cafe and when?
+    expected source: story.txt (THE OWNER)
+    [1] story.txt            distance=0.225  <-- answer is here
+    [2] menu_drinks.txt      distance=0.236
+    [3] staff_handbook.txt   distance=0.250
+    assessment: RELEVANT (correct file ranked 1st)
+    best section : story.txt / THE OWNER (distance=0.188)
+    text         : Mira Halloran opened the room above the bicycle shop in the spring of 2016. She had spent eleven years as a structural engineer and left after a project she had worked on for three years was cancelled in a single afterno...
+
+Q8: How do I walk there from the station?
+    expected source: hours_access.txt (GETTING HERE)
+    [1] hours_access.txt     distance=0.200  <-- answer is here
+    [2] staff_handbook.txt   distance=0.217
+    [3] faq.txt              distance=0.218
+    assessment: RELEVANT (correct file ranked 1st)
+    best section : hours_access.txt / GETTING HERE (distance=0.152)
+    text         : The nearest station is Kitasawa on the Inokashira line, about six minutes on foot. Leave by the south exit, walk toward the river, and turn right at the second traffic light. From Shibuya it is roughly fifteen minutes by...
+
+Q9: 犬を連れて行ってもいいですか？
+    expected source: faq.txt (Japanese: 'may I bring a dog?')
+    [1] faq.txt              distance=0.245  <-- answer is here
+    [2] hours_access.txt     distance=0.251
+    [3] menu_food.txt        distance=0.280
+    assessment: RELEVANT (correct file ranked 1st)
+    best section : faq.txt / ANIMALS (distance=0.208)
+    text         : Dogs are welcome on the small terrace at the top of the stairs, but not inside the room itself. There is a water bowl by the terrace door. Assistance animals are welcome anywhere.
+
+Summary: correct file ranked 1st for 8/9 questions, in top 3 for 9/9.
